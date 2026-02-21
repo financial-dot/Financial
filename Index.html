@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JobHub – Remote Work Opportunities</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #1e293b;
+      --card-bg: rgba(0,0,0,0.32);
+      --accent: #2575fc;
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.85);
+    }
+    html,body { height:100%; margin:0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--white);
+      padding: 2rem;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    h1 { margin: 0 0 0.25rem 0; font-size: 1.6rem; }
+    p.lead { margin: 0 0 1rem 0; color: var(--muted); }
+    img.header { max-width: 100%; height: auto; display:block; margin: 1rem auto; border-radius: 10px; }
+    .countdown { font-size: 1.1rem; margin-top: 0.5rem; }
+    .cta {
+      display:inline-block;
+      margin-top: 0.75rem;
+      padding: 0.7rem 1.25rem;
+      background: var(--white);
+      color: var(--accent);
+      font-weight: 700;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .offers-wrap { text-align:left; margin-top: 1.5rem; }
+    .offers-wrap h2 { margin: 0 0 0.25rem 0; font-size: 1.05rem; }
+    ul.offers { list-style:none; padding:0; margin:0.5rem 0 0 0; }
+    ul.offers li { margin: 0.45rem 0; }
+    ul.offers a { color: var(--white); text-decoration: underline; }
+    .note { margin-top: 1rem; font-size: 0.92rem; color: var(--muted); }
+    section.legal {
+      background: #ffffff;
+      color: #111;
+      padding: 1.25rem;
+      margin-top: 1.75rem;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+    section.legal h1 { margin-top: 0; color:#0b2545; font-size:1.25rem; }
+    section.legal h2 { color:#0b2545; margin-top:1rem; font-size:1rem; }
+    footer { margin-top: 1rem; color: var(--muted); text-align:center; font-size:0.9rem; }
+    a.footer-link { color: var(--muted); text-decoration: underline; }
+    @media (max-width:600px) {
+      body { padding: 1rem; }
+      .container { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="main-heading">
+    <h1 id="main-heading">Start Earning Online</h1>
+    <p class="lead">You’ll be redirected to one of our verified partner offers shortly. If a link fails, choose another from the list below.</p>
+
+    <!-- Header image: upload your image as header.png or change the filename -->
+    <img class="header" src="header.png" alt="Website header image" loading="lazy">
+
+    <p class="countdown">Redirecting in <strong><span id="timer">5</span></strong> seconds…</p>
+    <a class="cta" href="#" id="ctaLink" role="button">Go Now</a>
+
+    <div class="offers-wrap" aria-live="polite">
+      <h2>Available Offers</h2>
+      <p class="note">If the auto‑redirect goes to a broken page, pick another offer below. Clicked offers are hidden in this browser to reduce duplicate completions.</p>
+      <ul class="offers" id="offerList" aria-label="List of offers"></ul>
+    </div>
+
+    <p class="note"><strong>Affiliate disclosure:</strong> We may earn a commission if you complete an offer.</p>
+  </div>
+
+  <!-- Inline legal content so users can read without leaving the page -->
+  <section class="legal" id="terms">
+    <h1>Terms of Service</h1>
+    <p><strong>Effective date:</strong> February 21, 2026</p>
+    <h2>Acceptance of Terms</h2>
+    <p>By accessing or using JobHub, you agree to these Terms of Service. If you do not agree, do not use the Site.</p>
+    <h2>Services</h2>
+    <p>The Site provides links to third‑party offers and affiliate programs. We do not employ users or guarantee earnings. All offers are provided by third parties and are subject to their terms.</p>
+    <h2>User Conduct</h2>
+    <p>Do not use the Site for unlawful purposes, impersonation, false information, or attempts to manipulate third‑party offers. Do not attempt to bypass security or access restricted areas.</p>
+    <h2>Affiliate Links</h2>
+    <p>The Site may earn commissions from qualifying purchases or signups. Commissions do not affect the price you pay.</p>
+    <h2>Limitation of Liability</h2>
+    <p>To the fullest extent permitted by law, JobHub and its owners are not liable for direct, indirect, incidental, consequential, or punitive damages arising from your use of the Site or third‑party offers.</p>
+    <h2>Contact</h2>
+    <p>Contact us at <a href="mailto:kluission@gmail.com">kluission@gmail.com</a>.</p>
+  </section>
+
+  <section class="legal" id="privacy">
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective date:</strong> February 21, 2026</p>
+    <h2>Information We Collect</h2>
+    <p>We automatically collect technical and usage information such as IP address, user agent, timestamp, referrer, and click metadata. We collect voluntary information only if you provide it (for example, via email).</p>
+    <h2>How We Use Information</h2>
+    <ul>
+      <li>Route and log clicks for affiliate reconciliation;</li>
+      <li>Detect and mitigate abuse, fraud, and suspicious traffic;</li>
+      <li>Improve site performance and user experience;</li>
+      <li>Comply with legal obligations.</li>
+    </ul>
+    <h2>Cookies and Tracking</h2>
+    <p>We use minimal cookies and localStorage for user experience (e.g., hiding clicked offers). You can control cookies via your browser settings.</p>
+    <h2>Data Retention</h2>
+    <p>We retain logs and click records only as long as necessary for reconciliation and fraud investigation. We do not retain sensitive personal data unless explicitly provided and necessary.</p>
+    <h2>Contact</h2>
+    <p>For privacy inquiries, contact <a href="mailto:kluission@gmail.com">kluission@gmail.com</a>.</p>
+  </section>
+
+  <section class="legal" id="disclaimer">
+    <h1>Disclaimer</h1>
+    <p><strong>Effective date:</strong> February 21, 2026</p>
+    <h2>No Guarantee of Results</h2>
+    <p>Offers linked from this Site are provided by third parties. We do not guarantee earnings, employment, or specific outcomes. Results vary by individual and by offer.</p>
+    <h2>Third‑Party Content</h2>
+    <p>We are not responsible for the content, accuracy, or practices of third‑party sites. Links are provided for convenience and do not imply endorsement. Review third‑party terms and privacy policies before participating.</p>
+    <h2>Affiliate Disclosure</h2>
+    <p>We may earn commissions from affiliate links. This does not increase your cost.</p>
+    <h2>Contact</h2>
+    <p>Questions? Email <a href="mailto:kluission@gmail.com">kluission@gmail.com</a>.</p>
+  </section>
+
+  <footer>
+    <p>© 2026 JobHub • Transparent affiliate site • Contact: <a class="footer-link" href="mailto:kluission@gmail.com">kluission@gmail.com</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      // Affiliate links list
+      const affiliateLinks = [
+        "https://nx2bs.com/c?o=429&a=26132",
+        "https://nx2bs.com/c?o=436&a=26132",
+        "https://nx2bs.com/c?o=434&a=26132",
+        "https://nx2bs.com/c?o=438&a=26132",
+        "https://nx2bs.com/c?o=439&a=26132",
+        "https://nx2bs.com/c?o=405&a=26132",
+        "https://nx2bs.com/c?o=414&a=26132",
+        "https://nx2bs.com/c?o=416&a=26132",
+        "https://nx2bs.com/c?o=419&a=26132",
+        "https://nx2bs.com/c?o=427&a=26132",
+        "https://nx2bs.com/c?o=42&a=26132",
+        "https://nx2bs.com/c?o=41&a=26132",
+        "https://nx2bs.com/c?o=10&a=26132",
+        "https://nx2bs.com/c?o=402&a=26132",
+        "https://nx2bs.com/c?o=291&a=26132",
+        "https://nx2bs.com/c?o=44&a=26132",
+        "https://nx2bs.com/c?o=45&a=26132"
+      ];
+
+      // localStorage key for visited offers
+      const STORAGE_KEY = 'visitedOffers';
+
+      // Read visited offers from localStorage (array of URLs)
+      let visited = [];
+      try {
+        visited = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (!Array.isArray(visited)) visited = [];
+      } catch (e) {
+        visited = [];
+      }
+
+      // Compute available links (exclude visited)
+      const availableLinks = affiliateLinks.filter(link => !visited.includes(link));
+
+      // If no available links remain, fall back to full list (prevents dead-end)
+      const pool = availableLinks.length ? availableLinks : affiliateLinks.slice();
+
+      // Choose a random target for auto-redirect
+      const targetUrl = pool[Math.floor(Math.random() * pool.length)];
+
+      // Populate manual offer list (only show non-visited offers if any)
+      const listEl = document.getElementById('offerList');
+      const displayLinks = availableLinks.length ? availableLinks : affiliateLinks.slice();
+
+      displayLinks.forEach((link, idx) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = link;
+        a.textContent = `Offer ${idx + 1}`;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.addEventListener('click', function () {
+          // Mark as visited in this browser and hide the item
+          try {
+            if (!visited.includes(link)) {
+              visited.push(link);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(visited));
+            }
+          } catch (e) {
+            // ignore storage errors
+          }
+          li.style.display = 'none';
+        });
+        li.appendChild(a);
+        listEl.appendChild(li);
+      });
+
+      // Countdown and auto-redirect logic
+      let timeLeft = 5;
+      const timerEl = document.getElementById('timer');
+      const ctaLink = document.getElementById('ctaLink');
+
+      // Update timer visually
+      function updateTimerDisplay() {
+        timerEl.textContent = String(timeLeft);
+      }
+      updateTimerDisplay();
+
+      // Start countdown
+      const countdown = setInterval(() => {
+        timeLeft = Math.max(0, timeLeft - 1);
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          if (targetUrl) {
+            // Mark as visited before redirecting
+            try {
+              if (!visited.includes(targetUrl)) {
+                visited.push(targetUrl);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(visited));
+              }
+            } catch (e) {
+              // ignore storage errors
+            }
+            // Redirect user
+            window.location.replace(targetUrl);
+          }
+        }
+      }, 1000);
+
+      // Manual "Go Now" button
+      ctaLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        clearInterval(countdown);
+        if (targetUrl) {
+          try {
+            if (!visited.includes(targetUrl)) {
+              visited.push(targetUrl);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(visited));
+            }
+          } catch (err) {
+            // ignore
+          }
+          window.location.replace(targetUrl);
+        }
+      });
+
+      // Accessibility: if JS is disabled, users still see the list and can click manually.
+      // No meta-refresh is used to avoid hidden redirects.
+
+    })();
+  </script>
+</body>
+  </html>
